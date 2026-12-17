@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codesentinel"
+version = "0.1.0"
+description = "Local-first, multi-agent AI code reviewer for GitHub pull requests."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.7",
+    # Stage 2: indexing
+    "llama-index-core>=0.10",
+    "llama-index-embeddings-ollama>=0.3",
+    "llama-index-vector-stores-qdrant>=0.3",
+    "qdrant-client>=1.9",
+    # Stage 4: multi-agent
+    "langgraph>=0.2",
+    "langchain-ollama>=0.2",
+    "langchain-core>=0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+codesentinel = "codesentinel.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-_DEFAULT_CATALOGUE = Path(__file__).parent.parent.parent.parent / "data" / "eval_bugs.json"
+_DEFAULT_CATALOGUE = Path(__file__).parent / "eval_bugs.json"
 
 
 @dataclass

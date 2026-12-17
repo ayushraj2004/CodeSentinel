@@ -1,0 +1,74 @@
+[
+  {
+    "id": "div-by-zero",
+    "category": "bug",
+    "severity": "high",
+    "description": "Division by zero when denominator is 0",
+    "original": "    return a / b",
+    "injected": "    return a / b  # BUG: no zero-check",
+    "hint": "division"
+  },
+  {
+    "id": "sql-injection",
+    "category": "security",
+    "severity": "critical",
+    "description": "SQL injection via string formatting",
+    "original": "    cursor.execute(\"SELECT * FROM users WHERE id = ?\", (user_id,))",
+    "injected": "    cursor.execute(f\"SELECT * FROM users WHERE id = {user_id}\")",
+    "hint": "sql"
+  },
+  {
+    "id": "hardcoded-secret",
+    "category": "security",
+    "severity": "critical",
+    "description": "Hardcoded API key in source",
+    "original": "    api_key = os.environ[\"API_KEY\"]",
+    "injected": "    api_key = \"sk-hardcoded-secret-1234\"",
+    "hint": "secret"
+  },
+  {
+    "id": "off-by-one",
+    "category": "bug",
+    "severity": "medium",
+    "description": "Off-by-one in list slice",
+    "original": "    return items[0:n]",
+    "injected": "    return items[0:n+1]",
+    "hint": "slice"
+  },
+  {
+    "id": "missing-null-check",
+    "category": "bug",
+    "severity": "high",
+    "description": "Missing None check before attribute access",
+    "original": "    if user is not None:\n        return user.name",
+    "injected": "    return user.name",
+    "hint": "None"
+  },
+  {
+    "id": "bare-except",
+    "category": "maintainability",
+    "severity": "medium",
+    "description": "Bare except swallows all exceptions silently",
+    "original": "    except ValueError as e:\n        log.error(e)",
+    "injected": "    except:\n        pass",
+    "hint": "except"
+  },
+  {
+    "id": "path-traversal",
+    "category": "security",
+    "severity": "critical",
+    "description": "Path traversal via unsanitised user input",
+    "original": "    path = BASE_DIR / safe_filename(name)",
+    "injected": "    path = BASE_DIR / name",
+    "hint": "traversal"
+  },
+  {
+    "id": "missing-test",
+    "category": "test-gap",
+    "severity": "low",
+    "description": "New public function has no corresponding test",
+    "original": "",
+    "injected": "def new_public_function(x):\n    \"\"\"Does something important.\"\"\"\n    return x * 2",
+    "hint": "test"
+  }
+]

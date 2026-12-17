@@ -1,7 +1,6 @@
 """Tests for codesentinel.diff.parser."""
 
-import pytest
-from codesentinel.diff import parse_diff, FileDiff, Hunk
+from codesentinel.diff import parse_diff
 
 _SIMPLE = """\
 diff --git a/foo.py b/foo.py

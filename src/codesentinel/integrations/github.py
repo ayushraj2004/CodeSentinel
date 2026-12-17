@@ -67,8 +67,14 @@ def post_review(
         })
 
     event = "APPROVE" if approved else "REQUEST_CHANGES"
-    summary_lines = [f"- [{f.get('severity','?').upper()}] `{f.get('file','')}:{f.get('line',0)}` — {f.get('title','')}" for f in findings]
-    body = "## CodeSentinel Review\n\n" + ("\n".join(summary_lines) if summary_lines else "No issues found. ✅")
+    summary_lines = [
+        f"- [{f.get('severity', '?').upper()}] "
+        f"`{f.get('file', '')}:{f.get('line', 0)}` — {f.get('title', '')}"
+        for f in findings
+    ]
+    body = "## CodeSentinel Review\n\n" + (
+        "\n".join(summary_lines) if summary_lines else "No issues found. ✅"
+    )
 
     payload: dict[str, Any] = {
         "commit_id": commit_sha,
@@ -81,4 +87,7 @@ def post_review(
     with httpx.Client(timeout=30) as client:
         resp = client.post(url, headers=_headers(settings.github_token), json=payload)
         resp.raise_for_status()
-    log.info("Posted review to %s/%s#%d (%s, %d comments)", owner, repo, pr_number, event, len(comments))
+    log.info(
+        "Posted review to %s/%s#%d (%s, %d comments)",
+        owner, repo, pr_number, event, len(comments),
+    )

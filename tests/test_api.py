@@ -7,9 +7,9 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
+import codesentinel.integrations.queue as queue_module  # noqa: F401
 from codesentinel.api.main import create_app
 from codesentinel.integrations.queue import ApprovalQueue, ReviewStatus
-import codesentinel.integrations.queue as queue_module
 
 
 @pytest.fixture
@@ -18,8 +18,8 @@ def fresh_queue(monkeypatch):
     q = ApprovalQueue()
     # patch the queue in every module that imports it directly
     import codesentinel.api.routes.reviews as reviews_mod
-    import codesentinel.api.routes.webhook as webhook_mod
     import codesentinel.api.routes.stats as stats_mod
+    import codesentinel.api.routes.webhook as webhook_mod
     monkeypatch.setattr(reviews_mod, "queue", q)
     monkeypatch.setattr(webhook_mod, "queue", q)
     monkeypatch.setattr(stats_mod, "queue", q)

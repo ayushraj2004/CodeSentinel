@@ -14,11 +14,11 @@ class Hunk:
 
     @property
     def added(self) -> list[str]:
-        return [l[1:] for l in self.lines if l.startswith("+")]
+        return [line[1:] for line in self.lines if line.startswith("+")]
 
     @property
     def removed(self) -> list[str]:
-        return [l[1:] for l in self.lines if l.startswith("-")]
+        return [line[1:] for line in self.lines if line.startswith("-")]
 
 
 @dataclass
@@ -29,12 +29,12 @@ class FileDiff:
 
     @property
     def added_lines(self) -> list[str]:
-        return [l for h in self.hunks for l in h.added]
+        return [line for h in self.hunks for line in h.added]
 
     @property
     def patch(self) -> str:
         """Reconstruct a minimal patch string for this file."""
-        return "\n".join(l for h in self.hunks for l in h.lines)
+        return "\n".join(line for h in self.hunks for line in h.lines)
 
 
 _DIFF_HEADER = re.compile(r"^diff --git a/(.+?) b/(.+)$")

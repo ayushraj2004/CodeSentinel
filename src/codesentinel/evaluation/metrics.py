@@ -85,11 +85,19 @@ class EvalReport:
                 "fn": self.overall.fn,
             },
             "by_category": {
-                k: {"precision": round(v.precision, 3), "recall": round(v.recall, 3), "f1": round(v.f1, 3)}
+                k: {
+                    "precision": round(v.precision, 3),
+                    "recall": round(v.recall, 3),
+                    "f1": round(v.f1, 3),
+                }
                 for k, v in self.by_category.items()
             },
             "by_severity": {
-                k: {"precision": round(v.precision, 3), "recall": round(v.recall, 3), "f1": round(v.f1, 3)}
+                k: {
+                    "precision": round(v.precision, 3),
+                    "recall": round(v.recall, 3),
+                    "f1": round(v.f1, 3),
+                }
                 for k, v in self.by_severity.items()
             },
         }

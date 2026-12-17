@@ -1,10 +1,8 @@
 """Tests for codesentinel.evaluation."""
 
-import pytest
-from codesentinel.evaluation.bugs import load_catalogue, inject, make_diff, BugSpec
-from codesentinel.evaluation.metrics import BugResult, EvalReport, MetricSet, compare_models
 from codesentinel.diff import parse_diff
-
+from codesentinel.evaluation.bugs import BugSpec, inject, load_catalogue, make_diff
+from codesentinel.evaluation.metrics import BugResult, EvalReport, MetricSet, compare_models
 
 # ── Catalogue ──────────────────────────────────────────────────────────────────
 
@@ -99,7 +97,7 @@ def _make_report(model="m", detected_flags=None):
     specs = load_catalogue()
     flags = detected_flags or [True] * len(specs)
     report = EvalReport(model=model)
-    for spec, detected in zip(specs, flags):
+    for spec, detected in zip(specs, flags, strict=False):
         report.results.append(
             BugResult(spec.id, spec.category, spec.severity, spec.hint, [], detected=detected)
         )

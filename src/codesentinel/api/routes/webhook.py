@@ -24,12 +24,18 @@ def _verify_signature(secret: str, body: bytes, sig_header: str) -> None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid signature")
 
 
-async def _run_review(review_id: str, owner: str, repo: str, pr_number: int, settings: Settings) -> None:
+async def _run_review(
+    review_id: str, owner: str, repo: str, pr_number: int, settings: Settings
+) -> None:
     """Background task: fetch diff → run agents → store findings."""
     try:
-        from codesentinel.integrations.github import fetch_pr_diff, post_review, get_pr_head_sha
-        from codesentinel.diff import parse_diff
         from codesentinel.agents import review_diff
+        from codesentinel.diff import parse_diff
+        from codesentinel.integrations.github import (
+            fetch_pr_diff,
+            get_pr_head_sha,
+            post_review,
+        )
 
         raw_diff = fetch_pr_diff(owner, repo, pr_number, settings)
         file_diffs = parse_diff(raw_diff)
@@ -41,7 +47,10 @@ async def _run_review(review_id: str, owner: str, repo: str, pr_number: int, set
             review = queue.decide(review_id, approved=True)
             if review:
                 commit_sha = get_pr_head_sha(owner, repo, pr_number, settings)
-                post_review(owner, repo, pr_number, commit_sha, findings, approved=True, settings=settings)
+                post_review(
+                    owner, repo, pr_number, commit_sha,
+                    findings, approved=True, settings=settings,
+                )
     except Exception as exc:  # noqa: BLE001
         log.error("Background review %s failed: %s", review_id, exc)
 

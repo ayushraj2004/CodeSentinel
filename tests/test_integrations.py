@@ -1,7 +1,9 @@
 """Tests for codesentinel.integrations.queue."""
 
 import threading
+
 import pytest
+
 from codesentinel.integrations.queue import ApprovalQueue, ReviewStatus
 
 

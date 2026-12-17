@@ -120,7 +120,7 @@ def index_repository(repo_path: Path, settings: Settings) -> int:
 
     # --- Index ----------------------------------------------------------------
     splitter = _build_splitter(repo_path, settings)
-    index = VectorStoreIndex.from_documents(
+    VectorStoreIndex.from_documents(
         documents,
         transformations=[splitter],
         embed_model=embed_model,

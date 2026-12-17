@@ -6,9 +6,9 @@ import logging
 from pathlib import Path
 from typing import Any
 
+from codesentinel.agents import review_diff
 from codesentinel.config import Settings
 from codesentinel.diff import parse_diff
-from codesentinel.agents import review_diff
 from codesentinel.evaluation.bugs import BugSpec, inject, load_catalogue, make_diff
 from codesentinel.evaluation.metrics import BugResult, EvalReport
 

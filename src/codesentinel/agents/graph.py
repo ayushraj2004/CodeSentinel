@@ -22,13 +22,13 @@ import logging
 import re
 from typing import Any
 
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
 from langchain_ollama import ChatOllama
-from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 
-from codesentinel.agents.models import Finding, ReviewState
 from codesentinel.agents import prompts
+from codesentinel.agents.models import Finding, ReviewState
 from codesentinel.config import Settings
 
 log = logging.getLogger(__name__)
@@ -120,11 +120,14 @@ def _critic_node(state: ReviewState, config: RunnableConfig) -> dict:
 def build_graph() -> StateGraph:
     g = StateGraph(ReviewState)
 
-    g.add_node("bug_agent",   _agent_node(prompts.BUG,             "bug",             "bug_findings"))
-    g.add_node("sec_agent",   _agent_node(prompts.SECURITY,        "security",        "security_findings"))
-    g.add_node("maint_agent", _agent_node(prompts.MAINTAINABILITY, "maintainability", "maintainability_findings"))
-    g.add_node("test_agent",  _agent_node(prompts.TEST_GAP,        "test-gap",        "test_gap_findings"))
-    g.add_node("critic",      _critic_node)
+    g.add_node("bug_agent", _agent_node(prompts.BUG, "bug", "bug_findings"))
+    g.add_node("sec_agent", _agent_node(prompts.SECURITY, "security", "security_findings"))
+    g.add_node(
+        "maint_agent",
+        _agent_node(prompts.MAINTAINABILITY, "maintainability", "maintainability_findings"),
+    )
+    g.add_node("test_agent", _agent_node(prompts.TEST_GAP, "test-gap", "test_gap_findings"))
+    g.add_node("critic", _critic_node)
 
     # Fan-out: all four specialists run in parallel from START
     for node in ("bug_agent", "sec_agent", "maint_agent", "test_agent"):

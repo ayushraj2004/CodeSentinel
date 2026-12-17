@@ -38,7 +38,10 @@ def _decide(review_id: str, approved: bool, settings: Settings) -> dict[str, Any
     if not review:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Review not found")
     if review.status != ReviewStatus.PENDING:
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=f"Review already {review.status}")
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Review already {review.status}",
+        )
 
     decided = queue.decide(review_id, approved)
     if decided is None:

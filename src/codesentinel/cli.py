@@ -82,7 +82,10 @@ def index(
     except Exception as exc:  # noqa: BLE001
         console.print(f"[red]Indexing failed:[/red] {exc}")
         raise typer.Exit(code=1) from exc
-    console.print(f"[green]Done.[/green] {count} chunks stored in collection {settings.qdrant_collection!r}.")
+    console.print(
+        f"[green]Done.[/green] {count} chunks stored in "
+        f"collection {settings.qdrant_collection!r}."
+    )
 
 
 @app.command()
@@ -98,8 +101,9 @@ def review(
 ) -> None:
     """Review a git diff and print structured findings."""
     import json
-    from codesentinel.diff import parse_diff
+
     from codesentinel.agents import review_diff
+    from codesentinel.diff import parse_diff
 
     if diff_file:
         raw = diff_file.read_text(encoding="utf-8", errors="replace")
@@ -137,7 +141,10 @@ def eval(
     ] = None,
     models: Annotated[
         str,
-        typer.Option("--models", "-m", help="Comma-separated model names to compare (uses LLM_MODEL if omitted)."),
+        typer.Option(
+            "--models", "-m",
+            help="Comma-separated model names to compare (uses LLM_MODEL if omitted).",
+        ),
     ] = "",
     output: Annotated[
         Path | None,
@@ -146,8 +153,9 @@ def eval(
 ) -> None:
     """Run the evaluation harness: inject bugs, measure precision/recall/F1."""
     import json
-    from codesentinel.evaluation import run_evaluation, compare_models
+
     from codesentinel.config import Settings
+    from codesentinel.evaluation import compare_models, run_evaluation
 
     settings = get_settings()
     model_list = [m.strip() for m in models.split(",") if m.strip()] or [settings.llm_model]

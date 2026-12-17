@@ -40,7 +40,11 @@ def make_diff(original: str, modified: str, filename: str = "target.py") -> str:
 
     import difflib
     udiff = list(
-        difflib.unified_diff(orig_lines, mod_lines, fromfile=f"a/{filename}", tofile=f"b/{filename}")
+        difflib.unified_diff(
+            orig_lines, mod_lines,
+            fromfile=f"a/{filename}",
+            tofile=f"b/{filename}",
+        )
     )
     if not udiff:
         return ""

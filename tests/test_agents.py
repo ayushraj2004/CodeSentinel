@@ -4,12 +4,12 @@ import json
 from unittest.mock import MagicMock, patch
 
 import pytest
-from codesentinel.agents.models import Finding, ReviewState
-from codesentinel.agents.graph import build_graph, _parse
-from codesentinel.agents.reviewer import review_diff
-from codesentinel.diff import parse_diff
-from codesentinel.config import Settings
 
+from codesentinel.agents.graph import _parse, build_graph
+from codesentinel.agents.models import Finding
+from codesentinel.agents.reviewer import review_diff
+from codesentinel.config import Settings
+from codesentinel.diff import parse_diff
 
 # ── Finding model ──────────────────────────────────────────────────────────────
 
@@ -62,7 +62,11 @@ def test_parse_valid_json_array():
 
 
 def test_parse_json_in_markdown_fence():
-    raw = '```json\n[{"file":"a.py","line":1,"severity":"low","category":"bug","title":"t","detail":"d"}]\n```'
+    raw = (
+        '```json\n'
+        '[{"file":"a.py","line":1,"severity":"low","category":"bug","title":"t","detail":"d"}]'
+        '\n```'
+    )
     results = _parse(raw, "a.py", "bug")
     assert len(results) == 1
 

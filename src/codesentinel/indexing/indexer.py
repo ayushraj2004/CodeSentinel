@@ -11,7 +11,7 @@ import logging
 from pathlib import Path
 
 from llama_index.core import SimpleDirectoryReader, VectorStoreIndex
-from llama_index.core.node_parser import CodeSplitter, SentenceSplitter
+from llama_index.core.node_parser import SentenceSplitter
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.vector_stores.qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient
@@ -21,12 +21,6 @@ from codesentinel.config import Settings
 
 log = logging.getLogger(__name__)
 
-# File extensions treated as source code (CodeSplitter handles them).
-_CODE_EXTS = {
-    ".py", ".js", ".ts", ".jsx", ".tsx", ".java", ".go", ".rs",
-    ".c", ".cpp", ".h", ".cs", ".rb", ".php", ".swift", ".kt",
-}
-
 # Extensions we skip entirely (binaries, lock files, etc.)
 _SKIP_EXTS = {
     ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".pdf",
@@ -34,17 +28,8 @@ _SKIP_EXTS = {
 }
 
 
-def _build_splitter(repo_path: Path, settings: Settings):
-    """Return a node parser appropriate for the files in *repo_path*."""
-    # Use CodeSplitter for repos that are predominantly source code.
-    code_files = sum(1 for p in repo_path.rglob("*") if p.suffix in _CODE_EXTS)
-    if code_files > 0:
-        return CodeSplitter(
-            language="python",          # best-effort; LlamaIndex auto-detects per file
-            chunk_lines=settings.chunk_size // 10,
-            chunk_lines_overlap=settings.chunk_overlap // 10,
-            max_chars=settings.chunk_size * 4,
-        )
+def _build_splitter(settings: Settings) -> SentenceSplitter:
+    """Return a sentence splitter for chunking source files."""
     return SentenceSplitter(
         chunk_size=settings.chunk_size,
         chunk_overlap=settings.chunk_overlap,
@@ -119,7 +104,7 @@ def index_repository(repo_path: Path, settings: Settings) -> int:
     )
 
     # --- Index ----------------------------------------------------------------
-    splitter = _build_splitter(repo_path, settings)
+    splitter = _build_splitter(settings)
     VectorStoreIndex.from_documents(
         documents,
         transformations=[splitter],
